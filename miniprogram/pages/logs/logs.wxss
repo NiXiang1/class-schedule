@@ -1,0 +1,45 @@
+.log-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+  border-left: 10rpx solid var(--theme-color);
+}
+
+.log-card.failed {
+  border-left-color: #e11d48;
+}
+
+.log-card.dry-run {
+  border-left-color: #2563eb;
+}
+
+.log-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 12rpx;
+}
+
+.log-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.log-meta,
+.log-line {
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 6rpx;
+}
+
+.log-error {
+  color: #b42318;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 10rpx;
+  padding: 14rpx;
+  border-radius: 16rpx;
+  background: rgba(254, 228, 226, 0.8);
+}

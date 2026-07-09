@@ -1,0 +1,105 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">微信订阅消息</view>
+    <view class="title">提醒设置</view>
+    <view class="subtitle">可选择每天汇总提醒，也可以每节课前单独提醒。</view>
+  </view>
+
+  <view class="glass form">
+    <view class="cloud-state {{cloudReady ? 'ready' : ''}}">
+      <view>
+        <view class="cloud-title">{{cloudReady ? '云开发已配置' : '云开发未配置'}}</view>
+        <view class="cloud-desc">{{cloudReady ? '保存后会同步课程提醒到云端' : '先开通云开发并填写环境 ID，才能早上自动推送'}}</view>
+      </view>
+      <view class="cloud-pill">{{syncStatus}}</view>
+    </view>
+
+    <view class="status-grid">
+      <view class="status-cell">
+        <view class="status-label">订阅状态</view>
+        <view class="status-value">{{authorizedText}}</view>
+      </view>
+      <view class="status-cell">
+        <view class="status-label">最近授权</view>
+        <view class="status-value">{{lastAuthorizedText}}</view>
+      </view>
+      <view class="status-cell">
+        <view class="status-label">最近同步</view>
+        <view class="status-value">{{lastSyncedText}}</view>
+      </view>
+      <view class="status-cell">
+        <view class="status-label">测试发送</view>
+        <view class="status-value">{{lastTestText}}</view>
+      </view>
+    </view>
+
+    <view class="notice">
+      微信一次性订阅通常每授权一次只对应有限发送机会。需要持续提醒时，记得定期回到这里补授权。
+    </view>
+
+    <view class="auth-panel">
+      <view>
+        <view class="auth-panel-title">{{todayAuthText}}</view>
+        <view class="auth-panel-desc">{{estimateText}}</view>
+        <view class="auth-panel-desc">{{authDetailText}}</view>
+      </view>
+    </view>
+
+    <view class="switch-line">
+      <view>
+        <view class="switch-title">开启课程提醒</view>
+        <view class="switch-desc">关闭后不会安排任何提醒</view>
+      </view>
+      <switch checked="{{reminder.enabled}}" bindchange="onEnabledChange" color="{{theme.color}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">提醒模式</view>
+      <picker value="{{modeIndex}}" range="{{modeOptions}}" bindchange="onModeChange">
+        <view class="picker-row">{{modeOptions[modeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{reminder.mode === 'daily'}}" class="field">
+      <view class="label">每天提醒时间</view>
+      <picker mode="time" value="{{reminder.dailyTime}}" bindchange="onDailyTimeChange">
+        <view class="picker-row">{{reminder.dailyTime}}</view>
+      </picker>
+    </view>
+
+    <view wx:else class="field">
+      <view class="label">每节课提前分钟数</view>
+      <input class="input" type="number" value="{{reminder.beforeMinutes}}" bindinput="onBeforeMinutesInput" />
+    </view>
+
+    <view wx:if="{{hasBuiltinTemplate}}" class="template-card">
+      <view>
+        <view class="template-title">已内置 {{builtinTemplate.name}} 模板</view>
+        <view class="template-desc">课程名、日程时间、地点和备注会自动填入订阅消息。</view>
+      </view>
+      <view class="tag">已配置</view>
+    </view>
+
+    <view wx:else class="field">
+      <view class="label">订阅消息模板 ID</view>
+      <input class="input" value="{{reminder.templateId}}" bindinput="onTemplateInput" placeholder="在微信公众平台申请后填写" />
+    </view>
+
+    <button class="primary-button" bindtap="requestSubscribe">授权订阅消息</button>
+    <button class="secondary-button" loading="{{syncing}}" bindtap="saveReminder">保存并同步提醒</button>
+    <button class="secondary-button" loading="{{testing}}" bindtap="sendTestReminder">发送测试提醒</button>
+    <button class="secondary-button" loading="{{checkingSchedule}}" bindtap="runScheduleCheck">模拟定时检查</button>
+    <button class="secondary-button" bindtap="goLogs">查看提醒日志</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">单课提醒开关</view>
+    <view wx:for="{{courses}}" wx:key="id" class="switch-line glass">
+      <view>
+        <view class="switch-title">{{item.name}}</view>
+        <view class="switch-desc">{{item.weekdayName}} · {{item.displayTime}} · {{item.location}}</view>
+      </view>
+      <switch checked="{{item.reminderEnabled}}" data-id="{{item.id}}" bindchange="onCourseReminderChange" color="{{theme.color}}" />
+    </view>
+  </view>
+</view>

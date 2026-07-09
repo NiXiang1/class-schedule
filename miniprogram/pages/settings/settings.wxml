@@ -1,0 +1,70 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">主题与学期</view>
+    <view class="title">个人设置</view>
+    <view class="subtitle">调整主题色、学期开始日期和学校节次时间。</view>
+  </view>
+
+  <view class="glass form">
+    <view class="field">
+      <view class="label">主题预设</view>
+      <picker value="{{themeIndex}}" range="{{themeNames}}" bindchange="onThemePresetChange">
+        <view class="picker-row">{{themeNames[themeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">自定义主色</view>
+      <input class="input" value="{{theme.color}}" bindinput="onThemeColorInput" placeholder="#0f766e" />
+    </view>
+
+    <view class="field">
+      <view class="label">学期开始日期</view>
+      <picker mode="date" value="{{termStart}}" bindchange="onTermStartChange">
+        <view class="picker-row">{{termStart}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">当前周校准</view>
+      <input class="input" type="number" value="{{weekOverride}}" bindinput="onWeekOverrideInput" placeholder="0 表示自动计算" />
+    </view>
+    <view class="week-tip">填 0 使用学期开始日期自动计算；填 1-30 会强制按这个周数筛选课表和提醒。</view>
+
+    <button class="primary-button" bindtap="saveSettings">保存设置</button>
+    <button class="danger-button" bindtap="resetAll">恢复示例数据</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">提醒</view>
+    <view class="glass settings-entry" bindtap="openReminders">
+      <view>
+        <view class="entry-title">课程提醒</view>
+        <view class="entry-desc">{{reminderSummary}}</view>
+      </view>
+      <view class="tag">去设置</view>
+    </view>
+  </view>
+
+  <view class="section glass form">
+    <view class="section-title">云端同步</view>
+    <view class="sync-summary">
+      <view>
+        <view class="sync-title">课表备份</view>
+        <view class="sync-desc">最近同步：{{lastCloudSyncText}}</view>
+      </view>
+      <view class="tag">不含密码</view>
+    </view>
+    <button class="primary-button" loading="{{cloudSyncing}}" bindtap="syncToCloud">同步到云端</button>
+    <button class="secondary-button" loading="{{cloudRestoring}}" bindtap="restoreFromCloud">从云端恢复</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">节次时间</view>
+    <view wx:for="{{sectionTimes}}" wx:key="section" class="glass section-row">
+      <view class="section-label">第 {{item.section}} 节</view>
+      <input class="time-input" value="{{item.start}}" data-index="{{index}}" data-key="start" bindinput="onSectionInput" />
+      <input class="time-input" value="{{item.end}}" data-index="{{index}}" data-key="end" bindinput="onSectionInput" />
+    </view>
+  </view>
+</view>

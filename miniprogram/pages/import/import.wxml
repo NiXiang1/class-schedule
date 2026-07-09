@@ -1,0 +1,77 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">南京工程学院</view>
+    <view class="title">教务导入</view>
+    <view class="subtitle">自动导入需要先适配学校门户登录。现在可以先用下方粘贴导入，把课表跑起来。</view>
+  </view>
+
+  <view class="glass form">
+    <view class="adapter-card">
+      <view>
+        <view class="adapter-title">自动导入适配状态</view>
+        <view class="adapter-desc">已支持课表文字、HTML 表格片段和常见接口 JSON 预览；真正登录门户抓取还需要一次南工程页面结构适配。</view>
+      </view>
+      <view class="tag">待适配</view>
+    </view>
+    <button class="secondary-button" bindtap="copyAdapterChecklist">复制适配资料清单</button>
+
+    <view class="field">
+      <view class="label">信息门户入口</view>
+      <input class="input" value="{{importConfig.portalUrl}}" data-key="portalUrl" bindinput="onConfigInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">学号 / 用户名</view>
+      <input class="input" value="{{importConfig.username}}" data-key="username" bindinput="onConfigInput" placeholder="输入南工程账号" />
+    </view>
+
+    <view class="field">
+      <view class="label">密码</view>
+      <input class="input" password value="{{password}}" bindinput="onPasswordInput" placeholder="只会本地加密保存" />
+    </view>
+
+    <view class="switch-line">
+      <view>
+        <view class="switch-title">本机记住账号</view>
+        <view class="switch-desc">密码只保存在当前设备本地</view>
+      </view>
+      <switch checked="{{importConfig.rememberAccount}}" bindchange="onRememberChange" color="{{theme.color}}" />
+    </view>
+
+    <button class="primary-button" loading="{{loading}}" bindtap="importPortal">尝试自动导入</button>
+    <button class="secondary-button" bindtap="saveAccount">保存账号设置</button>
+  </view>
+
+  <view class="section glass form">
+    <view class="section-title">推荐：粘贴导入</view>
+    <view class="import-tip">先在浏览器打开南工程信息门户，进入课表页面，把课程文字、HTML 表格片段或接口 JSON 复制到这里。系统会尽量识别星期、节次、周次、地点和老师。</view>
+    <view class="field">
+      <view class="label">粘贴课表文本</view>
+      <textarea class="textarea paste-area" value="{{pasteText}}" bindinput="onPasteInput" placeholder="示例：高等数学，周一，1-2节，1-16周，至善楼203，王老师" />
+    </view>
+    <button class="primary-button" bindtap="previewPaste">生成导入预览</button>
+  </view>
+
+  <view wx:if="{{previewCourses.length}}" class="section glass form">
+    <view class="section-title">导入预览</view>
+    <view class="field">
+      <view class="label">导入方式</view>
+      <picker value="{{importModeIndex}}" range="{{importModeOptions}}" bindchange="onImportModeChange">
+        <view class="picker-row">{{importModeOptions[importModeIndex]}}</view>
+      </picker>
+    </view>
+    <view class="preview-summary">{{importSummary}}</view>
+    <view wx:if="{{previewConflictTexts.length}}" class="conflict-summary">
+      <view class="conflict-title">发现课程冲突</view>
+      <view wx:for="{{previewConflictTexts}}" wx:key="*this" class="conflict-line">{{item}}</view>
+    </view>
+
+    <view wx:for="{{previewCourses}}" wx:key="id" class="preview-card">
+      <view class="preview-name">{{item.name}}</view>
+      <view class="preview-meta">{{item.weekdayName}} · {{item.displaySections}} · {{item.weeks}}周</view>
+      <view class="preview-meta">{{item.location || '地点待补'}} · {{item.teacher || '老师待补'}}</view>
+    </view>
+
+    <button class="primary-button" bindtap="confirmImportPreview">确认导入预览课程</button>
+  </view>
+</view>

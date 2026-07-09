@@ -1,0 +1,55 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">{{isCurrentWeek ? '当前周' : '临时查看'}}</view>
+    <view class="hero-title-row">
+      <view class="title">本周课表</view>
+      <view class="week-tools">
+        <picker value="{{weekIndex}}" range="{{weekOptions}}" bindchange="onWeekChange">
+          <view class="week-picker-pill">第 {{viewWeek}} 周 ▾</view>
+        </picker>
+        <view wx:if="{{!isCurrentWeek}}" class="week-reset-link" bindtap="backToCurrentWeek">回本周</view>
+      </view>
+    </view>
+    <view class="subtitle">周一到周日同屏查看，单双周和周次会自动筛选。</view>
+  </view>
+
+  <scroll-view scroll-x class="week-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="week-board glass">
+      <view class="week-header">
+        <view class="corner-cell">节</view>
+        <view wx:for="{{weekDays}}" wx:key="weekday" class="day-head {{item.today ? 'today' : ''}}">
+          <view class="day-name">{{item.name}}</view>
+          <view class="day-date">{{item.date}}</view>
+        </view>
+      </view>
+
+      <view class="grid-wrap" style="height: {{gridHeight}}rpx">
+        <view class="time-axis">
+          <view wx:for="{{sectionRows}}" wx:key="section" class="time-cell" style="top: {{item.top}}rpx; height: {{item.height}}rpx">
+            <view class="section-num">{{item.section}}</view>
+            <view class="section-time">{{item.start}}</view>
+            <view class="section-time">{{item.end}}</view>
+          </view>
+        </view>
+
+        <view class="grid-bg">
+          <view wx:for="{{sectionRows}}" wx:key="section" class="grid-row" style="top: {{item.top}}rpx; height: {{item.height}}rpx"></view>
+          <view wx:for="{{weekDays}}" wx:key="weekday" class="grid-col" style="left: {{index * 89}}rpx"></view>
+        </view>
+
+        <view
+          wx:for="{{gridCourses}}"
+          wx:key="id"
+          class="week-course"
+          bindtap="openCourse"
+          data-id="{{item.id}}"
+          style="left: {{item.left}}rpx; top: {{item.top}}rpx; height: {{item.height}}rpx"
+        >
+          <view class="week-course-name">{{item.cardText}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{!gridCourses.length}}" class="empty glass">本周没有课程。</view>
+</view>

@@ -1,0 +1,27 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">云端记录</view>
+    <view class="title">提醒日志</view>
+    <view class="subtitle">查看测试发送、模拟检查和正式定时发送的结果。</view>
+  </view>
+
+  <button class="primary-button" loading="{{loading}}" bindtap="loadLogs">刷新日志</button>
+
+  <view wx:if="{{logs.length}}" class="section">
+    <view wx:for="{{logs}}" wx:key="_id" class="log-card glass {{item.statusClass}}">
+      <view class="log-top">
+        <view>
+          <view class="log-title">{{item.courseName}}</view>
+          <view class="log-meta">{{item.statusText}} · {{item.createdText}}</view>
+        </view>
+        <view class="tag">{{item.typeText}}</view>
+      </view>
+      <view class="log-line">提醒时间：{{item.remindAt}}</view>
+      <view class="log-line">地点：{{item.location}}</view>
+      <view class="log-line">备注：{{item.remark}}</view>
+      <view wx:if="{{item.errorMessage}}" class="log-error">{{item.errorMessage}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty glass">还没有提醒日志。可以先在提醒页发送测试提醒或模拟定时检查。</view>
+</view>

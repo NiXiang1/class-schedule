@@ -1,0 +1,106 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">手动维护</view>
+    <view class="title">{{form.id ? '修改课程' : '新增课程'}}</view>
+    <view class="subtitle">支持周次、单双周、节次、独立时间和单课提醒。</view>
+  </view>
+
+  <view class="form glass">
+    <view class="field">
+      <view class="label">课程名</view>
+      <input class="input" value="{{form.name}}" data-key="name" bindinput="onInput" placeholder="例如 高等数学" placeholder-style="color:#6b7280" />
+    </view>
+
+    <view class="row">
+      <view class="field">
+        <view class="label">老师</view>
+        <input class="input" value="{{form.teacher}}" data-key="teacher" bindinput="onInput" placeholder="老师姓名" placeholder-style="color:#6b7280" />
+      </view>
+      <view class="field">
+        <view class="label">地点</view>
+        <input class="input" value="{{form.location}}" data-key="location" bindinput="onInput" placeholder="教室" placeholder-style="color:#6b7280" />
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="field">
+        <view class="label">星期</view>
+        <picker value="{{weekdayIndex}}" range="{{weekdayOptions}}" bindchange="onWeekdayChange">
+          <view class="picker-row">{{weekdayOptions[weekdayIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="label">单双周</view>
+        <picker value="{{weekTypeIndex}}" range="{{weekTypeOptions}}" bindchange="onWeekTypeChange">
+          <view class="picker-row">{{weekTypeOptions[weekTypeIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="field">
+        <view class="label">开始节次</view>
+        <input class="input" type="number" value="{{form.startSection}}" data-key="startSection" bindinput="onNumberInput" />
+      </view>
+      <view class="field">
+        <view class="label">结束节次</view>
+        <input class="input" type="number" value="{{form.endSection}}" data-key="endSection" bindinput="onNumberInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">周次</view>
+      <input class="input" value="{{form.weeks}}" data-key="weeks" bindinput="onInput" placeholder="例如 1-16 或 1-8,10,12-16" placeholder-style="color:#6b7280" />
+    </view>
+
+    <view class="row">
+      <view class="field">
+        <view class="label">独立开始时间</view>
+        <input class="input" value="{{form.startTime}}" data-key="startTime" bindinput="onInput" placeholder="可空，如 08:00" placeholder-style="color:#6b7280" />
+      </view>
+      <view class="field">
+        <view class="label">独立结束时间</view>
+        <input class="input" value="{{form.endTime}}" data-key="endTime" bindinput="onInput" placeholder="可空，如 09:40" placeholder-style="color:#6b7280" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">课程颜色</view>
+      <input class="input" value="{{form.color}}" data-key="color" bindinput="onInput" placeholder="#0f766e" placeholder-style="color:#6b7280" />
+    </view>
+
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea class="textarea" value="{{form.note}}" data-key="note" bindinput="onInput" placeholder="可选" placeholder-style="color:#6b7280" />
+    </view>
+
+    <view class="switch-line">
+      <view>
+        <view class="switch-title">这门课参与提醒</view>
+        <view class="switch-desc">关闭后不会发送单课或汇总提醒</view>
+      </view>
+      <switch checked="{{form.reminderEnabled}}" bindchange="onReminderChange" color="{{theme.color}}" />
+    </view>
+
+    <button class="primary-button" bindtap="saveCourse">{{form.id ? '保存修改' : '新增课程'}}</button>
+    <button wx:if="{{form.id}}" class="danger-button" bindtap="deleteCourse">删除课程</button>
+    <button wx:if="{{form.id}}" class="secondary-button" bindtap="newCourse">取消选择</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">已有课程</view>
+    <view wx:for="{{courses}}" wx:key="id" class="course-card glass" bindtap="selectCourse" data-id="{{item.id}}" style="--course-color: {{item.color}}">
+      <view class="course-top">
+        <view class="course-heading">
+          <view class="course-color-dot"></view>
+          <view>
+            <view class="course-name">{{item.name}}</view>
+            <view class="course-meta">{{item.weekdayName}} · {{item.displayTime}} · {{item.displaySections}}</view>
+          </view>
+        </view>
+        <view class="tag">{{item.source === 'import' ? '导入' : '手动'}}</view>
+      </view>
+      <view class="course-meta">{{item.location}} · {{item.teacher}}</view>
+    </view>
+  </view>
+</view>

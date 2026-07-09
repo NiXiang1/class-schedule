@@ -1,0 +1,88 @@
+.paste-area {
+  min-height: 220rpx;
+}
+
+.import-tip {
+  color: #667085;
+  font-size: 25rpx;
+  line-height: 1.55;
+  margin: -4rpx 0 22rpx;
+}
+
+.adapter-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 20rpx;
+  margin-bottom: 18rpx;
+  border-radius: 20rpx;
+  background: var(--theme-halo);
+  border: 1rpx solid var(--theme-border);
+}
+
+.adapter-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.adapter-desc {
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 6rpx;
+}
+
+.preview-summary {
+  color: #667085;
+  font-size: 25rpx;
+  line-height: 1.5;
+  padding: 18rpx 20rpx;
+  margin-bottom: 18rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.conflict-summary {
+  padding: 18rpx 20rpx;
+  margin-bottom: 18rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 247, 237, 0.82);
+  border: 1rpx solid rgba(249, 115, 22, 0.2);
+}
+
+.conflict-title {
+  color: #9a3412;
+  font-size: 27rpx;
+  font-weight: 850;
+  margin-bottom: 8rpx;
+}
+
+.conflict-line {
+  color: #9a3412;
+  font-size: 24rpx;
+  line-height: 1.45;
+  margin-top: 6rpx;
+}
+
+.preview-card {
+  padding: 20rpx;
+  margin-bottom: 14rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1rpx solid rgba(15, 23, 42, 0.08);
+}
+
+.preview-name {
+  font-size: 28rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.preview-meta {
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 6rpx;
+}

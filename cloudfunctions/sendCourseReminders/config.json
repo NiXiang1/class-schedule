@@ -1,0 +1,14 @@
+{
+  "triggers": [
+    {
+      "name": "dailyCourseReminder",
+      "type": "timer",
+      "config": "0 */10 6-22 * * * *"
+    }
+  ],
+  "permissions": {
+    "openapi": [
+      "subscribeMessage.send"
+    ]
+  }
+}

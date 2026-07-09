@@ -1,0 +1,11 @@
+.form {
+  margin-bottom: 30rpx;
+}
+
+.form.glass {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.section .course-card:last-child {
+  margin-bottom: 0;
+}

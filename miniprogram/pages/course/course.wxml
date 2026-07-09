@@ -1,0 +1,47 @@
+<view wx:if="{{course}}" class="screen" style="{{theme.vars}}">
+  <view class="detail-hero glass" style="--course-color: {{course.color}}">
+    <view class="detail-hero-top">
+      <view class="detail-color-pill"></view>
+      <view>
+        <view class="eyebrow">{{course.weekdayName}} · {{course.displayWeekType}}</view>
+        <view class="title">{{course.name}}</view>
+      </view>
+    </view>
+    <view class="subtitle">{{course.displayTime}} · {{course.displaySections}}</view>
+  </view>
+
+  <view wx:if="{{conflictTexts.length}}" class="conflict-card glass">
+    <view class="conflict-title">发现课程冲突</view>
+    <view wx:for="{{conflictTexts}}" wx:key="*this" class="conflict-text">{{item}}</view>
+  </view>
+
+  <view class="detail-card glass">
+    <view class="detail-row">
+      <view class="detail-label">地点</view>
+      <view class="detail-value">{{course.location || '地点待补'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">老师</view>
+      <view class="detail-value">{{course.teacher || '老师待补'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">周次</view>
+      <view class="detail-value">{{course.weeks || '全部周次'}}周</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">提醒</view>
+      <view class="detail-value">{{course.reminderEnabled ? '参与提醒' : '不提醒'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">来源</view>
+      <view class="detail-value">{{course.source === 'import' ? '导入课程' : '手动课程'}}</view>
+    </view>
+    <view wx:if="{{course.note}}" class="note-box">
+      <view class="detail-label">备注</view>
+      <view class="note-text">{{course.note}}</view>
+    </view>
+  </view>
+
+  <button class="primary-button" bindtap="editCourse">编辑这门课</button>
+  <button class="danger-button" bindtap="deleteCourse">删除这门课</button>
+</view>

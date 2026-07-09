@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/course/course",
+    "pages/week/week",
+    "pages/edit/edit",
+    "pages/reminders/reminders",
+    "pages/logs/logs",
+    "pages/import/import",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "南工程课表",
+    "navigationBarBackgroundColor": "#f7fbff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7fbff",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#667085",
+    "selectedColor": "#0f766e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/week/week",
+        "text": "周课表"
+      },
+      {
+        "pagePath": "pages/edit/edit",
+        "text": "编辑"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

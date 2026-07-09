@@ -1,0 +1,38 @@
+<view class="screen" style="{{theme.vars}}">
+  <view class="hero">
+    <view class="eyebrow">第 {{currentWeek}} 周 · {{todayText}}</view>
+    <view class="title">今天的课</view>
+    <view class="subtitle">提醒、地点和节次都在这里，早上看一眼就够了。</view>
+  </view>
+
+  <view wx:if="{{reminderNeedsAuth}}" class="auth-banner glass" bindtap="goReminders">
+    <view class="auth-dot"></view>
+    <view>
+      <view class="auth-title">需要补授权</view>
+      <view class="auth-desc">{{reminderAuthText}} · {{reminderEstimateText}}</view>
+    </view>
+    <view class="tag">去授权</view>
+  </view>
+
+  <view wx:if="{{todayCourses.length}}" class="section">
+    <view wx:for="{{todayCourses}}" wx:key="id" class="course-card glass" bindtap="openCourse" data-id="{{item.id}}" style="--course-color: {{item.color}}">
+      <view class="course-top">
+        <view class="course-heading">
+          <view class="course-color-dot"></view>
+          <view>
+            <view class="course-name">{{item.name}}</view>
+            <view class="course-meta">{{item.displayTime}} · {{item.displaySections}}</view>
+          </view>
+        </view>
+        <view class="tag">{{item.displayWeekType}}</view>
+      </view>
+      <view class="course-meta">{{item.location}} · {{item.teacher}}</view>
+      <view wx:if="{{item.note}}" class="course-note">{{item.note}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty glass">今天没有课程，可以喘口气。</view>
+
+  <button class="primary-button" bindtap="goEdit">新增课程</button>
+  <button class="secondary-button" bindtap="goImport">从教务系统导入</button>
+</view>
